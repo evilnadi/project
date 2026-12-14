@@ -1,5 +1,6 @@
 import Button from "../Button/Button.jsx";
 import Card from "../Card/Card.jsx";
+
 import "./styles.css";
 
 const EditPanel = ({ title, error, pending, onSave, onDelete, onCancel, children }) => (

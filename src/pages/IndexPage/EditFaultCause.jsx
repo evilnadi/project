@@ -11,6 +11,7 @@ const EditFaultCause = ({ cause, choices, onClose, onUpdate }) => {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const changeField = (name, value) => setDraft((previous) => ({ ...previous, [name]: value }));
+
   const close = () => {
     if (!pending) {
       onClose();

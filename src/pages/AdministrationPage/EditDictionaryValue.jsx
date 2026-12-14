@@ -10,6 +10,7 @@ const EditDictionaryValue = ({ dictionary, item, categories, onClose, onUpdate }
   const [categoryId, setCategoryId] = useState(item.category_id ?? "");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
   const close = () => {
     if (!pending) {
       onClose();
@@ -29,12 +30,14 @@ const EditDictionaryValue = ({ dictionary, item, categories, onClose, onUpdate }
       setPending(false);
     }
   };
+
   const save = () => {
     void persist(() => {
       const data = dictionaryData(dictionary, { name, category_id: categoryId });
       return item.id ? dictionary.api.update(item.id, data) : dictionary.api.add(data);
     });
   };
+
   const remove = () => {
     if (window.confirm("Удалить запись из справочника?")) {
       void persist(() => dictionary.api.remove(item.id));

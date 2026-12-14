@@ -1,10 +1,6 @@
 {
   "swagger": "2.0",
-  "info": {
-    "description": "",
-    "title": "standard public schema",
-    "version": "16.6"
-  },
+  "info": { "description": "", "title": "standard public schema", "version": "16.6" },
   "host": "127.0.0.1:3000",
   "basePath": "/",
   "schemes": ["http"],
@@ -24,11 +20,7 @@
     "/": {
       "get": {
         "produces": ["application/openapi+json", "application/json"],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
+        "responses": { "200": { "description": "OK" } },
         "summary": "OpenAPI description (this document)",
         "tags": ["Introspection"]
       }
@@ -36,111 +28,54 @@
     "/fault_categories": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.name"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_categories.id" },
+          { "$ref": "#/parameters/rowFilter.fault_categories.name" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/fault_categories"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/fault_categories" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Справочник категорий причин поломок",
         "tags": ["fault_categories"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.fault_categories"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.fault_categories" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Справочник категорий причин поломок",
         "tags": ["fault_categories"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.name"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_categories.id" },
+          { "$ref": "#/parameters/rowFilter.fault_categories.name" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник категорий причин поломок",
         "tags": ["fault_categories"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_categories.name"
-          },
-          {
-            "$ref": "#/parameters/body.fault_categories"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_categories.id" },
+          { "$ref": "#/parameters/rowFilter.fault_categories.name" },
+          { "$ref": "#/parameters/body.fault_categories" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник категорий причин поломок",
         "tags": ["fault_categories"]
       }
@@ -148,111 +83,54 @@
     "/equipment_types": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.name"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.equipment_types.id" },
+          { "$ref": "#/parameters/rowFilter.equipment_types.name" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/equipment_types"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/equipment_types" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Справочник типов оборудования",
         "tags": ["equipment_types"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.equipment_types"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.equipment_types" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Справочник типов оборудования",
         "tags": ["equipment_types"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.name"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.equipment_types.id" },
+          { "$ref": "#/parameters/rowFilter.equipment_types.name" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник типов оборудования",
         "tags": ["equipment_types"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.equipment_types.name"
-          },
-          {
-            "$ref": "#/parameters/body.equipment_types"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.equipment_types.id" },
+          { "$ref": "#/parameters/rowFilter.equipment_types.name" },
+          { "$ref": "#/parameters/body.equipment_types" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник типов оборудования",
         "tags": ["equipment_types"]
       }
@@ -260,111 +138,54 @@
     "/failure_symptoms": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.name"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.id" },
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.name" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/failure_symptoms"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/failure_symptoms" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Справочник признаков неисправностей",
         "tags": ["failure_symptoms"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.failure_symptoms"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.failure_symptoms" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Справочник признаков неисправностей",
         "tags": ["failure_symptoms"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.name"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.id" },
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.name" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник признаков неисправностей",
         "tags": ["failure_symptoms"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.failure_symptoms.name"
-          },
-          {
-            "$ref": "#/parameters/body.failure_symptoms"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.id" },
+          { "$ref": "#/parameters/rowFilter.failure_symptoms.name" },
+          { "$ref": "#/parameters/body.failure_symptoms" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник признаков неисправностей",
         "tags": ["failure_symptoms"]
       }
@@ -372,120 +193,57 @@
     "/cause_types": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.category_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.name"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.cause_types.id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.category_id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.name" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/cause_types"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/cause_types" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Справочник причин поломок оборудования",
         "tags": ["cause_types"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.cause_types"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.cause_types" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Справочник причин поломок оборудования",
         "tags": ["cause_types"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.category_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.name"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.cause_types.id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.category_id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.name" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник причин поломок оборудования",
         "tags": ["cause_types"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.category_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.cause_types.name"
-          },
-          {
-            "$ref": "#/parameters/body.cause_types"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.cause_types.id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.category_id" },
+          { "$ref": "#/parameters/rowFilter.cause_types.name" },
+          { "$ref": "#/parameters/body.cause_types" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Справочник причин поломок оборудования",
         "tags": ["cause_types"]
       }
@@ -493,138 +251,63 @@
     "/fault_causes": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.solution"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_causes.id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.solution" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/fault_causes"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/fault_causes" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Причины поломок оборудования и способы их устранения",
         "tags": ["fault_causes"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.fault_causes"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.fault_causes" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Причины поломок оборудования и способы их устранения",
         "tags": ["fault_causes"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.solution"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_causes.id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.solution" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Причины поломок оборудования и способы их устранения",
         "tags": ["fault_causes"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_causes.solution"
-          },
-          {
-            "$ref": "#/parameters/body.fault_causes"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_causes.id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.equipment_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.cause_type_id" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.diagnostic_method" },
+          { "$ref": "#/parameters/rowFilter.fault_causes.solution" },
+          { "$ref": "#/parameters/body.fault_causes" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Причины поломок оборудования и способы их устранения",
         "tags": ["fault_causes"]
       }
@@ -632,111 +315,54 @@
     "/fault_cause_symptoms": {
       "get": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/order"
-          },
-          {
-            "$ref": "#/parameters/range"
-          },
-          {
-            "$ref": "#/parameters/rangeUnit"
-          },
-          {
-            "$ref": "#/parameters/offset"
-          },
-          {
-            "$ref": "#/parameters/limit"
-          },
-          {
-            "$ref": "#/parameters/preferCount"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id" },
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/order" },
+          { "$ref": "#/parameters/range" },
+          { "$ref": "#/parameters/rangeUnit" },
+          { "$ref": "#/parameters/offset" },
+          { "$ref": "#/parameters/limit" },
+          { "$ref": "#/parameters/preferCount" }
         ],
         "responses": {
           "200": {
             "description": "OK",
-            "schema": {
-              "items": {
-                "$ref": "#/definitions/fault_cause_symptoms"
-              },
-              "type": "array"
-            }
+            "schema": { "items": { "$ref": "#/definitions/fault_cause_symptoms" }, "type": "array" }
           },
-          "206": {
-            "description": "Partial Content"
-          }
+          "206": { "description": "Partial Content" }
         },
         "summary": "Связи причин поломок оборудования с признаками неисправностей",
         "tags": ["fault_cause_symptoms"]
       },
       "post": {
         "parameters": [
-          {
-            "$ref": "#/parameters/body.fault_cause_symptoms"
-          },
-          {
-            "$ref": "#/parameters/select"
-          },
-          {
-            "$ref": "#/parameters/preferPost"
-          }
+          { "$ref": "#/parameters/body.fault_cause_symptoms" },
+          { "$ref": "#/parameters/select" },
+          { "$ref": "#/parameters/preferPost" }
         ],
-        "responses": {
-          "201": {
-            "description": "Created"
-          }
-        },
+        "responses": { "201": { "description": "Created" } },
         "summary": "Связи причин поломок оборудования с признаками неисправностей",
         "tags": ["fault_cause_symptoms"]
       },
       "delete": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id" },
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Связи причин поломок оборудования с признаками неисправностей",
         "tags": ["fault_cause_symptoms"]
       },
       "patch": {
         "parameters": [
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id"
-          },
-          {
-            "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id"
-          },
-          {
-            "$ref": "#/parameters/body.fault_cause_symptoms"
-          },
-          {
-            "$ref": "#/parameters/preferReturn"
-          }
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.fault_cause_id" },
+          { "$ref": "#/parameters/rowFilter.fault_cause_symptoms.symptom_id" },
+          { "$ref": "#/parameters/body.fault_cause_symptoms" },
+          { "$ref": "#/parameters/preferReturn" }
         ],
-        "responses": {
-          "204": {
-            "description": "No Content"
-          }
-        },
+        "responses": { "204": { "description": "No Content" } },
         "summary": "Связи причин поломок оборудования с признаками неисправностей",
         "tags": ["fault_cause_symptoms"]
       }
@@ -750,61 +376,36 @@
             "required": true,
             "schema": {
               "properties": {
-                "password": {
-                  "format": "text",
-                  "type": "string"
-                },
-                "username": {
-                  "format": "text",
-                  "type": "string"
-                }
+                "password": { "format": "text", "type": "string" },
+                "username": { "format": "text", "type": "string" }
               },
               "required": ["username", "password"],
               "type": "object"
             }
           },
-          {
-            "$ref": "#/parameters/preferParams"
-          }
+          { "$ref": "#/parameters/preferParams" }
         ],
         "produces": [
           "application/json",
           "application/vnd.pgrst.object+json;nulls=stripped",
           "application/vnd.pgrst.object+json"
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
+        "responses": { "200": { "description": "OK" } },
         "tags": ["(rpc) login"]
       }
     },
     "/rpc/me": {
       "post": {
         "parameters": [
-          {
-            "in": "body",
-            "name": "args",
-            "required": true,
-            "schema": {
-              "type": "object"
-            }
-          },
-          {
-            "$ref": "#/parameters/preferParams"
-          }
+          { "in": "body", "name": "args", "required": true, "schema": { "type": "object" } },
+          { "$ref": "#/parameters/preferParams" }
         ],
         "produces": [
           "application/json",
           "application/vnd.pgrst.object+json;nulls=stripped",
           "application/vnd.pgrst.object+json"
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
+        "responses": { "200": { "description": "OK" } },
         "tags": ["(rpc) me"]
       }
     }
@@ -889,13 +490,7 @@
     },
     "fault_causes": {
       "description": "Причины поломок оборудования и способы их устранения",
-      "required": [
-        "id",
-        "equipment_type_id",
-        "cause_type_id",
-        "diagnostic_method",
-        "solution"
-      ],
+      "required": ["id", "equipment_type_id", "cause_type_id", "diagnostic_method", "solution"],
       "properties": {
         "id": {
           "description": "Идентификатор записи о поломке\n\nNote:\nThis is a Primary Key.\u003Cpk/\u003E",
@@ -917,11 +512,7 @@
           "format": "text",
           "type": "string"
         },
-        "solution": {
-          "description": "Рекомендации по устранению причины поломки",
-          "format": "text",
-          "type": "string"
-        }
+        "solution": { "description": "Рекомендации по устранению причины поломки", "format": "text", "type": "string" }
       },
       "type": "object"
     },
@@ -995,13 +586,7 @@
       "in": "query",
       "type": "string"
     },
-    "order": {
-      "name": "order",
-      "description": "Ordering",
-      "required": false,
-      "in": "query",
-      "type": "string"
-    },
+    "order": { "name": "order", "description": "Ordering", "required": false, "in": "query", "type": "string" },
     "range": {
       "name": "Range",
       "description": "Limiting and Pagination",
@@ -1036,9 +621,7 @@
       "description": "fault_categories",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/fault_categories"
-      }
+      "schema": { "$ref": "#/definitions/fault_categories" }
     },
     "rowFilter.fault_categories.id": {
       "name": "id",
@@ -1059,9 +642,7 @@
       "description": "equipment_types",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/equipment_types"
-      }
+      "schema": { "$ref": "#/definitions/equipment_types" }
     },
     "rowFilter.equipment_types.id": {
       "name": "id",
@@ -1082,9 +663,7 @@
       "description": "failure_symptoms",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/failure_symptoms"
-      }
+      "schema": { "$ref": "#/definitions/failure_symptoms" }
     },
     "rowFilter.failure_symptoms.id": {
       "name": "id",
@@ -1105,9 +684,7 @@
       "description": "cause_types",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/cause_types"
-      }
+      "schema": { "$ref": "#/definitions/cause_types" }
     },
     "rowFilter.cause_types.id": {
       "name": "id",
@@ -1135,9 +712,7 @@
       "description": "fault_causes",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/fault_causes"
-      }
+      "schema": { "$ref": "#/definitions/fault_causes" }
     },
     "rowFilter.fault_causes.id": {
       "name": "id",
@@ -1179,9 +754,7 @@
       "description": "fault_cause_symptoms",
       "required": false,
       "in": "body",
-      "schema": {
-        "$ref": "#/definitions/fault_cause_symptoms"
-      }
+      "schema": { "$ref": "#/definitions/fault_cause_symptoms" }
     },
     "rowFilter.fault_cause_symptoms.fault_cause_id": {
       "name": "fault_cause_id",
@@ -1206,11 +779,7 @@
       "type": "apiKey"
     }
   },
-  "security": [
-    {
-      "JWT": []
-    }
-  ],
+  "security": [{ "JWT": [] }],
   "externalDocs": {
     "description": "PostgREST Documentation",
     "url": "https://postgrest.org/en/v16/references/api.html"

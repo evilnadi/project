@@ -5,6 +5,7 @@ import PageLayout from "../../components/PageLayout/PageLayout.jsx";
 import { dictionaries, faultCategories } from "../../utils/api/dictionaries.js";
 import DictionaryValues from "./DictionaryValues.jsx";
 import EditDictionaryValue from "./EditDictionaryValue.jsx";
+
 import "./styles.css";
 
 const AdministrationPage = ({ readOnly = false }) => {
@@ -38,6 +39,7 @@ const AdministrationPage = ({ readOnly = false }) => {
   const current = result?.query === query ? result : null;
   const error = failure?.query === query ? failure.message : "";
   const refresh = () => setQuery({ dictionary });
+
   const update = () => {
     setEditor(null);
     refresh();

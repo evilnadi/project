@@ -1,5 +1,6 @@
 import Footer from "../Footer/Footer.jsx";
 import Header from "../Header/Header.jsx";
+
 import "./styles.css";
 
 const PageLayout = ({ title, children }) => (

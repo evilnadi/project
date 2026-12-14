@@ -6,6 +6,7 @@ import PageLayout from "../../components/PageLayout/PageLayout.jsx";
 import { TablePager } from "../../components/SelectTable/SelectTable.jsx";
 import { getFaultCauses } from "../../utils/api/faultCauses.js";
 import FaultFilters from "../IndexPage/FaultFilters.jsx";
+
 import "./styles.css";
 
 const pageSize = 10;

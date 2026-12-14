@@ -1,6 +1,7 @@
 import { useId } from "react";
 
 import Label from "../Label/Label.jsx";
+
 import "./styles.css";
 
 const FaultCauseForm = ({ cause, choices, errors, onChange }) => {

@@ -6,6 +6,7 @@ import Card from "../../components/Card/Card.jsx";
 import Label from "../../components/Label/Label.jsx";
 import { saveToken, sendAuth } from "../../utils/api/api.js";
 import { checkToken } from "../../utils/api/me.js";
+
 import "./styles.css";
 
 const LoginPage = () => {

@@ -7,6 +7,7 @@ import { TablePager } from "../../components/SelectTable/SelectTable.jsx";
 import { causeTypes, equipmentTypes } from "../../utils/api/dictionaries.js";
 import { getFaultCauses } from "../../utils/api/faultCauses.js";
 import EditFaultCause from "./EditFaultCause.jsx";
+
 import "./styles.css";
 
 const columns = [
@@ -69,10 +70,12 @@ const IndexPage = () => {
 
   const current = result?.query === query ? result : null;
   const error = failure?.query === query ? failure.message : "";
+
   const changeSort = (field) => {
     const direction = query.sort.field === field && query.sort.direction === "asc" ? "desc" : "asc";
     setQuery({ ...query, page: 1, sort: { field, direction } });
   };
+
   const update = () => {
     setEditor(null);
     setQuery((previous) => ({ ...previous }));

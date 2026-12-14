@@ -1,4 +1,5 @@
 import Button from "../Button/Button.jsx";
+
 import "./styles.css";
 
 const SelectTable = ({ title, items, currentId, onSelect, emptyText = "Записей пока нет." }) => (

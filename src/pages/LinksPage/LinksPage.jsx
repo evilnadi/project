@@ -8,12 +8,13 @@ import Modal from "../../components/Modal/Modal.jsx";
 import PageLayout from "../../components/PageLayout/PageLayout.jsx";
 import { TablePager } from "../../components/SelectTable/SelectTable.jsx";
 import { failureSymptoms } from "../../utils/api/dictionaries.js";
+import { describeFaultCause, listCauseOptions } from "../../utils/api/faultCauses.js";
 import {
   deleteFaultCauseSymptom,
   getFaultCauseSymptoms,
   saveFaultCauseSymptom,
 } from "../../utils/api/faultCauseSymptoms.js";
-import { describeFaultCause, listCauseOptions } from "../../utils/api/faultCauses.js";
+
 import "./styles.css";
 
 const pageSize = 10;
@@ -24,6 +25,7 @@ const LinkEditor = ({ original, choices, onUpdate, onClose }) => {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const editing = Boolean(original.fault_cause_id);
+
   const close = () => {
     if (!pending) {
       onClose();
@@ -55,6 +57,7 @@ const LinkEditor = ({ original, choices, onUpdate, onClose }) => {
 
     void persist(() => saveFaultCauseSymptom({ fault_cause_id, symptom_id }, editing ? original : undefined));
   };
+
   const remove = () => {
     if (window.confirm("Удалить связь между выбранной причиной и признаком?")) {
       void persist(() => deleteFaultCauseSymptom(original));
@@ -149,10 +152,12 @@ const LinksPage = () => {
   const current = result?.query === query ? result : null;
   const error = failure?.query === query ? failure.message : "";
   const refresh = () => setQuery((previous) => ({ ...previous }));
+
   const update = () => {
     setEditor(null);
     refresh();
   };
+
   const canAdd = Boolean(choices?.causes.length && choices?.symptoms.length);
 
   return (

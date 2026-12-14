@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 
 import Card from "../Card/Card.jsx";
+
 import "./styles.css";
 
 const Modal = ({ title, onClose, children }) => {
