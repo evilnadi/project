@@ -1,182 +1,197 @@
-import "../../components/EditPanel/styles.css";
-import "../../components/SelectTable/styles.css";
-import "./styles.css";
-
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import Button from "../../components/Button/Button.jsx";
 import Card from "../../components/Card/Card.jsx";
-import Modal from "../../components/Modal/Modal.jsx";
 import PageLayout from "../../components/PageLayout/PageLayout.jsx";
-import StudentForm from "../../components/StudentForm/StudentForm.jsx";
-import { addStudent, getStudents, validateStudentData } from "../../utils/api/students.js";
-import { getAge } from "../../utils/date.js";
-import EditStudent from "./EditStudent.jsx";
-import StudentFilters from "./StudentFilters.jsx";
+import { TablePager } from "../../components/SelectTable/SelectTable.jsx";
+import { causeTypes, equipmentTypes } from "../../utils/api/dictionaries.js";
+import { getFaultCauses } from "../../utils/api/faultCauses.js";
+import EditFaultCause from "./EditFaultCause.jsx";
+import "./styles.css";
 
-const pageSizes = [10, 20, 50];
-
-// МЕНЯЕМ !
 const columns = [
-  { key: "full_name", title: "Имя" },
-  { key: "birth_date", title: "Дата рождения" },
-  { key: "age", title: "Возраст" },
-  { key: "groups(name)", title: "Группа" },
-  { key: "hobbies(name)", title: "Увлечение" },
-  { key: "coursework", title: "Наименование дипломной работы" },
+  { key: "equipment", title: "Тип оборудования" },
+  { key: "cause", title: "Причина поломки" },
 ];
 
 const IndexPage = () => {
-  const [page, setPage] = useState(1);
-  const [amount, setAmount] = useState(pageSizes[0]);
-  const [sort, setSort] = useState({ field: "id", direction: "asc" });
-  const [filters, setFilters] = useState({});
-  const [studentList, setStudentList] = useState({ items: [], total: 0 });
-  const [currentStudentId, setCurrentStudentId] = useState(null);
-  const [isAddOpen, setIsAddOpen] = useState(false);
-  const [newStudent, setNewStudent] = useState({});
-  const [addErrors, setAddErrors] = useState({});
-  const [addError, setAddError] = useState("");
-
-  const openAddDialog = () => {
-    setNewStudent({});
-    setAddErrors({});
-    setAddError("");
-    setIsAddOpen(true);
-  };
-
-  const closeAddDialog = () => setIsAddOpen(false);
-
-  const changeNewStudent = (key, value) => {
-    setNewStudent((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const saveNewStudent = () => {
-    const validation = validateStudentData(newStudent);
-
-    if (Object.keys(validation).length) {
-      setAddErrors(validation);
-      return;
-    }
-
-    setAddErrors({});
-    setAddError("");
-    addStudent(newStudent)
-      .then(() => {
-        closeAddDialog();
-        updateStudentList();
-      })
-      .catch((e) => setAddError(e.message));
-  };
-
-  const updateStudentList = useCallback(() => {
-    getStudents({ page, amount, sort, filters }).then((data) => {
-      setStudentList(data);
-      setCurrentStudentId((prev) => (data.items.some((s) => s.id === prev) ? prev : (data.items[0]?.id ?? null)));
-    });
-  }, [page, amount, sort, filters]);
+  const [query, setQuery] = useState({ page: 1, pageSize: 10, sort: { field: "id", direction: "asc" } });
+  const [result, setResult] = useState(null);
+  const [failure, setFailure] = useState(null);
+  const [choices, setChoices] = useState(null);
+  const [choicesError, setChoicesError] = useState("");
+  const [editor, setEditor] = useState(null);
 
   useEffect(() => {
-    void updateStudentList();
-  }, [updateStudentList]);
+    const controller = new AbortController();
+    const { signal } = controller;
 
-  const pages = Math.max(1, Math.ceil(studentList.total / amount));
-  const pageNumbers = Array.from({ length: pages }, (_, i) => i + 1);
+    Promise.all([equipmentTypes.api.list(signal), causeTypes.api.list(signal)])
+      .then(([equipment, causes]) => {
+        if (!signal.aborted) {
+          setChoices({ equipment, causes });
+        }
+      })
+      .catch((error) => {
+        if (!signal.aborted) {
+          setChoicesError(error.message);
+        }
+      });
+    return () => controller.abort();
+  }, []);
 
-  const toggleSort = (field) => {
-    setSort((prev) => ({ field, direction: prev.field === field && prev.direction === "asc" ? "desc" : "asc" }));
-    setPage(1);
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    getFaultCauses({ ...query, signal })
+      .then((data) => {
+        if (signal.aborted) {
+          return;
+        }
+
+        const lastPage = data.total === null ? query.page : Math.max(1, Math.ceil(data.total / query.pageSize));
+
+        if (query.page > lastPage) {
+          setQuery({ ...query, page: lastPage });
+          return;
+        }
+
+        setResult({ query, ...data });
+      })
+      .catch((error) => {
+        if (!signal.aborted) {
+          setFailure({ query, message: error.message });
+        }
+      });
+    return () => controller.abort();
+  }, [query]);
+
+  const current = result?.query === query ? result : null;
+  const error = failure?.query === query ? failure.message : "";
+  const changeSort = (field) => {
+    const direction = query.sort.field === field && query.sort.direction === "asc" ? "desc" : "asc";
+    setQuery({ ...query, page: 1, sort: { field, direction } });
+  };
+  const update = () => {
+    setEditor(null);
+    setQuery((previous) => ({ ...previous }));
   };
 
   return (
-    <>
-      <PageLayout title="Список студентов группы">
-        <div className="main-table">
-          <Card>
-            <div className="table-title">
-              <h3>Список студентов курса</h3>
-              <Button type="secondary" onClick={openAddDialog}>
-                +
-              </Button>
-            </div>
-            <StudentFilters
-              onApply={(newFilters) => {
-                setFilters(newFilters);
-                setPage(1);
-              }}
-            />
-            <table className="item-table">
-              <thead>
-                <tr>
-                  {columns.map((col) => (
-                    <th key={col.key} className="sortable" onClick={() => toggleSort(col.key)}>
-                      {col.title} {sort.field === col.key && (sort.direction === "asc" ? "↑" : "↓")}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {studentList.items.map((st) => (
-                  <tr
-                    key={st.id}
-                    onClick={() => setCurrentStudentId(st.id)}
-                    className={st.id === currentStudentId ? "selected" : ""}
-                  >
-                    <td>{st.full_name}</td>
-                    <td>{st.birth_date}</td>
-                    <td>{getAge(st.birth_date)}</td>
-                    <td>{st.groups.name}</td>
-                    <td>{st.hobbies.name}</td>
-                    <td>{st.coursework}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="table-footer">
-              <select
-                value={amount}
-                onChange={(e) => {
-                  setAmount(Number(e.target.value));
-                  setPage(1);
-                }}
-              >
-                {pageSizes.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-              <Button type="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>
-                ‹
-              </Button>
-              {pageNumbers.map((n) => (
-                <Button key={n} type={n === page ? "primary" : "secondary"} onClick={() => setPage(n)}>
-                  {n}
-                </Button>
-              ))}
-              <Button type="secondary" disabled={page === pages} onClick={() => setPage(page + 1)}>
-                ›
-              </Button>
-            </div>
-          </Card>
-        </div>
-        <EditStudent studentId={currentStudentId} onUpdate={updateStudentList} />
-      </PageLayout>
-      {isAddOpen && (
-        <Modal title="Новый студент" onClose={closeAddDialog}>
-          <StudentForm student={newStudent} errors={addErrors} onChange={changeNewStudent} />
-          {addError && <p className="save-error">{addError}</p>}
-          <div className="edit-buttons-section">
-            <Button type="secondary" onClick={closeAddDialog}>
-              Отмена
-            </Button>
-            <Button type="success" onClick={saveNewStudent}>
-              Сохранить
-            </Button>
+    <PageLayout title="Причины поломок оборудования">
+      <Card>
+        <div className="table-title">
+          <div>
+            <h2>Каталог причин</h2>
+            {current && current.total !== null && <p className="muted">Записей: {current.total}</p>}
           </div>
-        </Modal>
+          <Button disabled={!choices} onClick={() => setEditor({})}>
+            Добавить причину
+          </Button>
+        </div>
+        {choicesError && (
+          <p role="alert" className="save-error">
+            {choicesError}
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="save-error">
+            {error}{" "}
+            <Button type="secondary" onClick={update}>
+              Повторить
+            </Button>
+          </p>
+        )}
+        {!current && !error && <p role="status">Загружаем причины…</p>}
+        {current && (
+          <>
+            <div className="table-scroll">
+              <table className="item-table">
+                <thead>
+                  <tr>
+                    {columns.map(({ key, title }) => (
+                      <th
+                        key={key}
+                        scope="col"
+                        aria-sort={
+                          query.sort.field === key
+                            ? query.sort.direction === "asc"
+                              ? "ascending"
+                              : "descending"
+                            : "none"
+                        }
+                      >
+                        <button type="button" className="table-link" onClick={() => changeSort(key)}>
+                          {title}
+                        </button>
+                      </th>
+                    ))}
+                    <th scope="col">Категория</th>
+                    <th scope="col">Действия</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {current.items.length === 0 && (
+                    <tr>
+                      <td colSpan={4}>Причин пока нет.</td>
+                    </tr>
+                  )}
+                  {current.items.map((cause) => (
+                    <tr key={cause.id}>
+                      <td>{cause.equipment_types?.name ?? cause.equipment_type_id}</td>
+                      <td>{cause.cause_types?.name ?? cause.cause_type_id}</td>
+                      <td>{cause.cause_types?.fault_categories?.name ?? "—"}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="table-link"
+                          onClick={() => setEditor(cause)}
+                          disabled={!choices}
+                        >
+                          Открыть
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="catalog-footer">
+              <label>
+                На странице{" "}
+                <select
+                  value={query.pageSize}
+                  onChange={(event) => setQuery({ ...query, page: 1, pageSize: Number(event.target.value) })}
+                >
+                  {[10, 20, 50].map((size) => (
+                    <option value={size} key={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <TablePager
+                page={query.page}
+                pageSize={query.pageSize}
+                total={current.total}
+                itemCount={current.items.length}
+                onPage={(page) => setQuery({ ...query, page })}
+              />
+            </div>
+          </>
+        )}
+      </Card>
+      {editor && (
+        <EditFaultCause
+          key={editor.id ?? "new"}
+          cause={editor}
+          choices={choices}
+          onClose={() => setEditor(null)}
+          onUpdate={update}
+        />
       )}
-    </>
+    </PageLayout>
   );
 };
 

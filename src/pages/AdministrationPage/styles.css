@@ -1,7 +1,37 @@
-.main-container .dict-section {
-  width: 20%;
+.dictionary-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.dictionary-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+.dictionary-nav button {
+  width: 100%;
+  padding: 0.62rem 0.7rem;
+  text-align: start;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.dictionary-nav button:hover,
+.dictionary-nav button[aria-pressed="true"] {
+  color: #1e3a8a;
+  background: #eaf3ff;
+  border-color: #bfdbfe;
+}
+.dictionary-nav button[aria-pressed="true"] {
+  font-weight: 650;
 }
 
-.main-container .values-section {
-  width: 50%;
+@media (max-width: 1050px) {
+  .dictionary-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dictionary-nav {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
 }

@@ -1,0 +1,3 @@
+.links-table td:last-child {
+  white-space: nowrap;
+}

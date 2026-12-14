@@ -1,99 +1,100 @@
-import Card from "../../components/Card/Card.jsx";
-
-import "./styles.css";
-
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
 import Button from "../../components/Button/Button.jsx";
+import Card from "../../components/Card/Card.jsx";
 import Label from "../../components/Label/Label.jsx";
-import { sendAuth } from "../../utils/api/api.js";
+import { saveToken, sendAuth } from "../../utils/api/api.js";
 import { checkToken } from "../../utils/api/me.js";
-
-const ErrorCodeText = (error) => {
-  switch (error.statusCode) {
-    case 401:
-      return "Неверный логин или пароль";
-    default:
-      return error.message;
-  }
-};
+import "./styles.css";
 
 const LoginPage = () => {
-  const [loginState, setLoginState] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [errors, setErrors] = useState({});
+  const [error, setError] = useState("");
   const navigate = useNavigate();
   const from = useLocation().state?.from ?? "/";
-  const [valid, setValid] = useState(undefined);
 
   useEffect(() => {
-    checkToken()
-      .then((valid) => {
-        setValid(true);
+    let active = true;
 
-        if (valid) {
-          navigate("/");
-        }
-      })
-      .catch(() => setValid(true));
-  }, [navigate]);
+    checkToken().then((valid) => {
+      if (valid && active) {
+        navigate(from, { replace: true });
+      }
+    });
 
-  const onAuth = async () => {
-    const required = "Поле не должно быть пустым";
-    const errors = {};
+    return () => {
+      active = false;
+    };
+  }, [from, navigate]);
 
-    if (!loginState.trim()) {
-      errors.login = required;
-    }
+  const onAuth = async (event) => {
+    event.preventDefault();
+    setError("");
 
-    if (!password.trim()) {
-      errors.password = required;
-    }
-
-    setErrors(errors);
-
-    if (Object.keys(errors).length) {
+    if (!username.trim() || !password) {
+      setError("Введите логин и пароль.");
       return;
     }
 
     setLoading(true);
-    setError(null);
 
     try {
-      const { token } = await sendAuth(loginState, password);
-      localStorage.setItem("token", token);
+      const { token } = await sendAuth(username.trim(), password);
+
+      if (typeof token !== "string" || !token) {
+        throw new Error("API не вернул токен для входа.");
+      }
+
+      saveToken(token);
       navigate(from, { replace: true });
-    } catch (error) {
-      setError(ErrorCodeText(error));
+    } catch (authError) {
+      setError(authError.statusCode === 401 ? "Неверный логин или пароль." : authError.message);
     } finally {
       setLoading(false);
     }
   };
 
-  if (valid === undefined) {
-    return null;
-  }
-
   return (
-    <>
-      <div className="login-page">
-        <Card>
-          <div className="caption">Авторизация</div>
-          <Label htmlFor="login" text="Логин" errorText={errors.login} />
-          <input id="login" value={loginState} onChange={(e) => setLoginState(e.target.value)} />
-          <Label htmlFor="password" text="Пароль" errorText={errors.password} />
-          <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <br />
-          <Button onClick={onAuth} disabled={loading}>
-            Войти
+    <main className="login-page">
+      <Card>
+        <p className="login-product">Система поиска причин поломок</p>
+        <h1>Вход в систему</h1>
+        <form className="form-stack" onSubmit={onAuth}>
+          <div>
+            <Label htmlFor="login" text="Логин" />
+            <input
+              id="login"
+              autoComplete="username"
+              required
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+            />
+          </div>
+          <div>
+            <Label htmlFor="password" text="Пароль" />
+            <input
+              id="password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+          </div>
+          {error && (
+            <p className="save-error" role="alert">
+              {error}
+            </p>
+          )}
+          <Button buttonType="submit" disabled={loading}>
+            {loading ? "Входим…" : "Войти"}
           </Button>
-          {error && <p className="error-message">{error}</p>}
-        </Card>
-      </div>
-    </>
+        </form>
+      </Card>
+    </main>
   );
 };
 

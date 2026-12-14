@@ -1,23 +1,20 @@
-import { apiAddress, getToken, removeToken } from "./api.js";
+import { getToken, removeToken, request } from "./api.js";
 
-const meRoute = apiAddress + "/rpc/me";
-
-export const getMe = async () => {
-  const res = await fetch(meRoute, { method: "POST", headers: { Authorization: `Bearer ${getToken()}` } });
-
-  if (!res.ok) {
-    throw new Error(await res.text());
-  }
-
-  return res.json();
-};
+export const getMe = async () => (await request("/rpc/me", { method: "POST", body: {} })).json();
 
 export const checkToken = async () => {
-  const res = await fetch(meRoute, { method: "POST", headers: { Authorization: `Bearer ${getToken()}` } });
-
-  if (!res.ok) {
-    removeToken();
+  if (!getToken()) {
+    return false;
   }
 
-  return res.ok;
+  try {
+    await getMe();
+    return true;
+  } catch (error) {
+    if (error.statusCode === 401) {
+      removeToken();
+    }
+
+    return false;
+  }
 };

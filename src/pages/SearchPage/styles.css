@@ -1,0 +1,65 @@
+.table-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.9rem;
+  padding-top: 1rem;
+}
+.filter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-bottom: 1px;
+}
+.table-filters > .save-error {
+  grid-column: 1 / -1;
+}
+.search-results {
+  display: grid;
+  gap: 0.8rem;
+}
+.results-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.category-label {
+  color: #115e59;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.diagnosis-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+.diagnosis-details dt {
+  font-weight: 650;
+  color: #334155;
+}
+.diagnosis-details dd {
+  margin: 0.25rem 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1140px) {
+  .table-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 530px) {
+  .table-filters,
+  .diagnosis-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

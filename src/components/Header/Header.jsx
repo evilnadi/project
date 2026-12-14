@@ -1,48 +1,75 @@
-import "./styles.css";
-
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 
 import { removeToken } from "../../utils/api/api.js";
 import { getMe } from "../../utils/api/me.js";
 import Button from "../Button/Button.jsx";
+import "./styles.css";
 
-const Header = ({ title }) => {
+const navigation = [
+  { to: "/", label: "Поиск" },
+  { to: "/causes", label: "Причины поломок" },
+  { to: "/links", label: "Связи с признаками" },
+  { to: "/dictionaries", label: "Справочники" },
+];
+
+const Header = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const [me, setMe] = useState(null);
 
   useEffect(() => {
-    getMe().then(setMe);
+    let active = true;
+
+    getMe()
+      .then((profile) => {
+        if (active) {
+          setMe(profile);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const onExit = () => {
+  const signOut = () => {
     removeToken();
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   return (
-    <>
-      <div className="header-container">
-        <h1>{title}</h1>
-        <div className="user-panel">
-          <span className="user-login">
-            Текущий пользователь: {me?.login} {me?.name} {me?.roleName}
-          </span>
-          <div className="panel-buttons">
-            {pathname !== "/" && (
-              <Button onClick={() => navigate("/")} type="secondary">
-                На главную
-              </Button>
-            )}
-            {me?.isAdmin && <Button onClick={() => navigate("/admin")}>Администрирование</Button>}
-            <Button onClick={onExit} type="secondary">
-              Выйти
-            </Button>
+    <aside className="header-container">
+      <NavLink to="/" className="brand" end>
+        <span className="brand-mark" aria-hidden="true">
+          +
+        </span>
+        <span>Диагностика оборудования</span>
+      </NavLink>
+      <nav aria-label="Разделы системы" className="panel-buttons">
+        {navigation.map(({ to, label }) => (
+          <NavLink key={to} to={to} end>
+            {label}
+          </NavLink>
+        ))}
+        {me?.isAdmin && (
+          <NavLink to="/admin" end>
+            Администрирование
+          </NavLink>
+        )}
+      </nav>
+      <div className="user-panel">
+        {me && (
+          <div className="user-login">
+            <strong>{me.name || me.login}</strong>
+            <small>{me.roleName}</small>
           </div>
-        </div>
+        )}
+        <Button onClick={signOut} type="secondary">
+          Выйти
+        </Button>
       </div>
-    </>
+    </aside>
   );
 };
 

@@ -1,8 +1,15 @@
 .page404 {
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  min-height: 100vh;
+  padding: 1.3rem;
+  text-align: center;
+}
+.page404 h1 {
+  color: #1e3a8a;
+}
+.page404 h3 {
+  font-weight: 500;
 }

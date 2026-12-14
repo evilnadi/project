@@ -1,13 +1,9 @@
 import "./styles.css";
 
-const Card = ({ fillColor, children }) => {
-  const defaultFillColor = "#DDDDDDDD";
-
-  return (
-    <div className="card" style={{ backgroundColor: fillColor || defaultFillColor }}>
-      {children}
-    </div>
-  );
-};
+const Card = ({ fillColor, children }) => (
+  <div className="card" style={fillColor ? { backgroundColor: fillColor } : undefined}>
+    {children}
+  </div>
+);
 
 export default Card;

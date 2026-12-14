@@ -1,27 +1,16 @@
 import "./styles.css";
 
-const validButtonTypes = ["primary", "danger", "success", "warning", "secondary"];
+const validTypes = ["primary", "danger", "success", "warning", "secondary"];
 
-const Button = ({ type, children, onClick, disabled }) => {
-  let typeSelected = type;
-
-  if (!validButtonTypes.includes(type)) {
-    typeSelected = validButtonTypes[0];
-  }
-
-  return (
-    <>
-      <button
-        className={`base-button ${typeSelected}`}
-        onClick={() => {
-          onClick?.();
-        }}
-        disabled={disabled}
-      >
-        {children}
-      </button>
-    </>
-  );
-};
+const Button = ({ type = "primary", buttonType = "button", children, onClick, disabled }) => (
+  <button
+    type={buttonType}
+    className={"base-button " + (validTypes.includes(type) ? type : "primary")}
+    onClick={onClick}
+    disabled={disabled}
+  >
+    {children}
+  </button>
+);
 
 export default Button;

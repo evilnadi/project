@@ -1,74 +1,62 @@
-import "../../components/EditPanel/styles.css";
-
-import { useState } from "react";
-
 import Button from "../../components/Button/Button.jsx";
 import Card from "../../components/Card/Card.jsx";
-import Label from "../../components/Label/Label.jsx";
-import Modal from "../../components/Modal/Modal.jsx";
-import SelectTable from "../../components/SelectTable/SelectTable.jsx";
 
-const DictionaryValues = ({ dictionary, items, currentId, onSelect, onAdd }) => {
-  const [isAddOpen, setIsAddOpen] = useState(false);
-  const [newName, setNewName] = useState("");
-  const [nameError, setNameError] = useState("");
-  const [addError, setAddError] = useState("");
-
-  const openAddDialog = () => {
-    setNewName("");
-    setNameError("");
-    setAddError("");
-    setIsAddOpen(true);
-  };
-
-  const closeAddDialog = () => setIsAddOpen(false);
-
-  const saveNewValue = () => {
-    const name = newName.trim();
-
-    if (!name) {
-      setNameError("Название должно быть заполнено");
-      return;
-    }
-
-    setNameError("");
-    setAddError("");
-    onAdd(name)
-      .then(() => closeAddDialog())
-      .catch((e) => setAddError(e.message));
-  };
-
-  return (
-    <Card>
-      <div className="table-title">
-        <h3>{dictionary.title}</h3>
-        <Button type="secondary" onClick={openAddDialog}>
-          +
+const DictionaryValues = ({ dictionary, data, error, readOnly, onRetry, onEdit }) => (
+  <Card>
+    <div className="table-title">
+      <h2>{dictionary.title}</h2>
+      {!readOnly && (
+        <Button disabled={!data || (dictionary.hasCategory && !data.categories.length)} onClick={() => onEdit({})}>
+          Добавить запись
         </Button>
-      </div>
-      <SelectTable
-        title="Название"
-        items={items.map(({ id, name }) => ({ id, label: name }))}
-        currentId={currentId}
-        onSelect={onSelect}
-      />
-      {isAddOpen && (
-        <Modal title="Новое значение" onClose={closeAddDialog}>
-          <Label htmlFor="new-dictionary-name" text="Название" errorText={nameError} />
-          <input id="new-dictionary-name" value={newName} maxLength={64} onChange={(e) => setNewName(e.target.value)} />
-          {addError && <p className="save-error">{addError}</p>}
-          <div className="edit-buttons-section">
-            <Button type="secondary" onClick={closeAddDialog}>
-              Отмена
-            </Button>
-            <Button type="success" onClick={saveNewValue}>
-              Сохранить
-            </Button>
-          </div>
-        </Modal>
       )}
-    </Card>
-  );
-};
+    </div>
+    {error && (
+      <p className="save-error" role="alert">
+        {error}{" "}
+        <Button type="secondary" onClick={onRetry}>
+          Повторить
+        </Button>
+      </p>
+    )}
+    {!data && !error && <p role="status">Загружаем справочник…</p>}
+    {data && !readOnly && dictionary.hasCategory && data.categories.length === 0 && (
+      <p className="muted">Сначала добавьте категорию в справочник категорий поломок.</p>
+    )}
+    {data && (
+      <div className="table-scroll">
+        <table className="item-table">
+          <thead>
+            <tr>
+              <th scope="col">Название</th>
+              {dictionary.hasCategory && <th scope="col">Категория</th>}
+              {!readOnly && <th scope="col">Действия</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {data.items.length === 0 && (
+              <tr>
+                <td colSpan={1 + Number(dictionary.hasCategory) + Number(!readOnly)}>Записей пока нет.</td>
+              </tr>
+            )}
+            {data.items.map((item) => (
+              <tr key={item.id}>
+                <td>{item.name}</td>
+                {dictionary.hasCategory && <td>{item.fault_categories?.name ?? item.category_id}</td>}
+                {!readOnly && (
+                  <td>
+                    <button type="button" className="table-link" onClick={() => onEdit(item)}>
+                      Открыть
+                    </button>
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </Card>
+);
 
 export default DictionaryValues;

@@ -1,10 +1,11 @@
 .label {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-bottom: 0.3rem;
 }
-
 .label-error {
-  font-size: 0.75em;
-  color: red;
+  display: block;
+  color: var(--danger);
+  font-weight: 500;
 }

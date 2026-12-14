@@ -1,30 +1,39 @@
-import "./styles.css";
-
 import Button from "../Button/Button.jsx";
 import Card from "../Card/Card.jsx";
+import "./styles.css";
 
-const EditPanel = ({ title, error, onSave, onDelete, children }) => {
-  return (
-    <Card>
-      <div className="edit-title">
-        <h3>{title}</h3>
-      </div>
-      {children}
-      {error && <p className="save-error">{error}</p>}
+const EditPanel = ({ title, error, pending, onSave, onDelete, onCancel, children }) => (
+  <Card>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave();
+      }}
+    >
+      {title && <h2 className="edit-title">{title}</h2>}
+      <fieldset disabled={pending}>{children}</fieldset>
+      {error && (
+        <p role="alert" className="save-error">
+          {error}
+        </p>
+      )}
       <div className="edit-buttons-section">
-        <div className="save-button">
-          <Button type="success" onClick={onSave}>
-            Сохранить
+        <Button buttonType="submit" disabled={pending}>
+          Сохранить
+        </Button>
+        {onCancel && (
+          <Button type="secondary" onClick={onCancel} disabled={pending}>
+            Отмена
           </Button>
-        </div>
-        <div className="delete-button">
-          <Button type="danger" onClick={onDelete}>
+        )}
+        {onDelete && (
+          <Button type="danger" onClick={onDelete} disabled={pending}>
             Удалить
           </Button>
-        </div>
+        )}
       </div>
-    </Card>
-  );
-};
+    </form>
+  </Card>
+);
 
 export default EditPanel;
