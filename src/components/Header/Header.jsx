@@ -8,8 +8,8 @@ import Button from "../Button/Button.jsx";
 import "./styles.css";
 
 const navigation = [
-  { to: "/", label: "Поиск" },
-  { to: "/causes", label: "Причины поломок" },
+  { to: "/", label: "Причины поломок" },
+  { to: "/causes", label: "Поиск" },
   { to: "/links", label: "Связи с признаками" },
   { to: "/dictionaries", label: "Справочники" },
 ];
