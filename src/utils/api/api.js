@@ -54,13 +54,20 @@ export const request = async (path, { method = "GET", params, body, prefer, sign
 
   if (!response.ok) {
     const details = await response.json().catch(() => ({}));
+
+    const authError =
+      path === "/rpc/login" && details?.code === "28000" ? (details?.message ?? "Ошибка авторизации.") : undefined;
+
     const error = new Error(
-      databaseErrors[details?.code] ??
+      authError ??
+        databaseErrors[details?.code] ??
         (response.status === 403 ? "У вашей роли нет прав на это действие." : details?.message) ??
         "Ошибка API (HTTP " + response.status + ").",
     );
+
     error.statusCode = response.status;
     error.total = getTotal(response);
+
     throw error;
   }
 

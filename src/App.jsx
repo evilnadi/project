@@ -43,7 +43,7 @@ const App = () => (
         path="/causes"
         element={
           <AuthRequired>
-            <IndexPage />
+            <SearchPage />
           </AuthRequired>
         }
       />
@@ -51,7 +51,7 @@ const App = () => (
         path="/"
         element={
           <AuthRequired>
-            <SearchPage />
+            <IndexPage />
           </AuthRequired>
         }
       />

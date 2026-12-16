@@ -512,7 +512,12 @@
           "format": "text",
           "type": "string"
         },
-        "solution": { "description": "Рекомендации по устранению причины поломки", "format": "text", "type": "string" }
+        "solution": {
+          "description": "Рекомендации по устранению причины поломки",
+          "format": "character varying",
+          "maxLength": 1024,
+          "type": "string"
+        }
       },
       "type": "object"
     },

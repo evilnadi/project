@@ -22,14 +22,14 @@ const LoginPage = () => {
 
     checkToken().then((valid) => {
       if (valid && active) {
-        navigate(from, { replace: true });
+        navigate("/", { replace: true });
       }
     });
 
     return () => {
       active = false;
     };
-  }, [from, navigate]);
+  }, [navigate]);
 
   const onAuth = async (event) => {
     event.preventDefault();

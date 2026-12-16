@@ -141,7 +141,15 @@ const IndexPage = () => {
                     </tr>
                   )}
                   {current.items.map((cause) => (
-                    <tr key={cause.id}>
+                    <tr
+                      key={cause.id}
+                      className={editor?.id === cause.id ? "selected" : ""}
+                      onClick={() => {
+                        if (choices) {
+                          setEditor(cause);
+                        }
+                      }}
+                    >
                       <td>{cause.equipment_types?.name ?? cause.equipment_type_id}</td>
                       <td>{cause.cause_types?.name ?? cause.cause_type_id}</td>
                       <td>{cause.cause_types?.fault_categories?.name ?? "—"}</td>
@@ -149,7 +157,10 @@ const IndexPage = () => {
                         <button
                           type="button"
                           className="table-link"
-                          onClick={() => setEditor(cause)}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setEditor(cause);
+                          }}
                           disabled={!choices}
                         >
                           Открыть
